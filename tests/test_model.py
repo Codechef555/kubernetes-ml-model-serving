@@ -107,3 +107,15 @@ def loaded_model(tmp_path, monkeypatch, mock_ml_model):
     return model_instance
 
 # 1. Model Initialization Tests
+
+def test_model_initialization(tmp_path):
+    """Model should initialize without loading the model."""
+
+    model_path = tmp_path / "model.pkl"
+
+    model = ChurnPredictionModel(
+        model_path=model_path
+    )
+
+    assert model.model is None
+    assert model.model_path == model_path
