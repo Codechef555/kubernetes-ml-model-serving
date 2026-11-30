@@ -49,3 +49,5 @@ class MockMLModel:
 
 # Fixtures
 @pytest.fixture
+def sample_customer():
+    """Sample customer data for prediction."""
