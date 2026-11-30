@@ -72,3 +72,14 @@ def sample_customer():
         "MonthlyCharges": 70.50,
         "TotalCharges": 850.00,
     }
+
+
+@pytest.fixture
+def mock_ml_model():
+    """Returns a mock ML model."""
+
+    return MockMLModel(
+        prediction=1,
+        probabilities=[0.25, 0.75],
+        classes=[0, 1]
+    )
