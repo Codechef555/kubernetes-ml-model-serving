@@ -128,3 +128,14 @@ def test_model_not_loaded_initially(tmp_path):
     )
 
     assert model.is_loaded() is False
+
+# 2. Model Loading Tests
+def test_model_load_success(tmp_path, monkeypatch, mock_ml_model):
+    """Model should load successfully from the model file."""
+    model_file = tmp_path / "model.pkl"
+    model_file.touch()
+
+    model = ChurnPredictionModel(
+        model_path=model_file
+    )
+
