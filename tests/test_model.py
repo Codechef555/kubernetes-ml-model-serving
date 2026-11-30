@@ -139,3 +139,13 @@ def test_model_load_success(tmp_path, monkeypatch, mock_ml_model):
         model_path=model_file
     )
 
+    monkeypatch.setattr(
+        "app.model.joblib.load",
+        lambda path: mock_ml_model
+    )
+
+    model.load_model()
+
+    assert model.model is mock_ml_model
+    assert model.is_loaded() is True
+
