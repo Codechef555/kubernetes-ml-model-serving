@@ -207,3 +207,5 @@ def test_prediction_with_invalid_input_type(loaded_model):
     """Prediction should reject invalid input types."""
     with pytest.raises((TypeError, ValueError)):
         loaded_model.predict(None)
+
+# 5. Prediction Functionality Tests
