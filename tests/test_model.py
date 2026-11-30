@@ -160,3 +160,6 @@ def test_model_file_not_found(tmp_path):
 
     with pytest.raises(FileNotFoundError):
         model.load_model()
+
+def test_model_loading_failure(tmp_path, monkeypatch):
+    
