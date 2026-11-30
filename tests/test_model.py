@@ -149,3 +149,14 @@ def test_model_load_success(tmp_path, monkeypatch, mock_ml_model):
     assert model.model is mock_ml_model
     assert model.is_loaded() is True
 
+def test_model_file_not_found(tmp_path):
+    """Loading should fail if the model file doesn't exist."""
+
+    missing_model_path = tmp_path / "missing_model.pkl"
+
+    model = ChurnPredictionModel(
+        model_path=missing_model_path
+    )
+
+    with pytest.raises(FileNotFoundError):
+        model.load_model()
