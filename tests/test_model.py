@@ -15,3 +15,8 @@ Tests:
 import pytest
 import numpy as np
 from app.model import ChurnPredictionModel
+
+
+# ---------------------------------------------------------
+# Mock ML Model
+# ---------------------------------------------------------
