@@ -235,3 +235,16 @@ def test_predict_no_churn(tmp_path, monkeypatch, sample_customer):
     model.load_model()
     result = model.predict(sample_customer)
     assert result["prediction"] == "No Churn"
+
+def test_predict_calls_model_methods(
+    loaded_model,
+    sample_customer
+):
+    """Prediction should call predict and predict_proba."""
+
+    loaded_model.predict(sample_customer)
+
+    mock_model = loaded_model.model
+
+    assert mock_model.predict_called is True
+    assert mock_model.predict_proba_called is True
