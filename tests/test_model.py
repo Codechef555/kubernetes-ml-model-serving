@@ -189,3 +189,11 @@ def test_model_is_loaded(loaded_model):
 
 # 4. Input Validation Tests
 def test_prediction_without_loaded_model(tmp_path, sample_customer):
+    """Prediction should fail when model isn't loaded."""
+
+    model = ChurnPredictionModel(
+        model_path=tmp_path / "model.pkl"
+    )
+
+    with pytest.raises(RuntimeError):
+        model.predict(sample_customer)
