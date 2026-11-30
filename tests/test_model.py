@@ -119,3 +119,12 @@ def test_model_initialization(tmp_path):
 
     assert model.model is None
     assert model.model_path == model_path
+
+def test_model_not_loaded_initially(tmp_path):
+    """Model readiness should be False before loading."""
+
+    model = ChurnPredictionModel(
+        model_path=tmp_path / "model.pkl"
+    )
+
+    assert model.is_loaded() is False
