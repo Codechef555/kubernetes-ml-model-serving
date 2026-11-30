@@ -16,11 +16,7 @@ import pytest
 import numpy as np
 from app.model import ChurnPredictionModel
 
-
-# ---------------------------------------------------------
 # Mock ML Model
-# ---------------------------------------------------------
-
 class MockMLModel:
     """Mock machine learning model for testing."""
 
@@ -50,3 +46,6 @@ class MockMLModel:
         self.received_data = data
 
         return np.array([self.probabilities])
+
+# Fixtures
+@pytest.fixture
