@@ -105,3 +105,5 @@ def loaded_model(tmp_path, monkeypatch, mock_ml_model):
     model_instance.load_model()
 
     return model_instance
+
+# 1. Model Initialization Tests
