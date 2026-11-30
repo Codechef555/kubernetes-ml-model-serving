@@ -183,3 +183,6 @@ def test_model_loading_failure(tmp_path, monkeypatch):
         model.load_model()
 
 # 3. Model Readiness Tests
+def test_model_is_loaded(loaded_model):
+    """is_loaded() should return True after model loading."""
+    assert loaded_model.is_loaded() is True
