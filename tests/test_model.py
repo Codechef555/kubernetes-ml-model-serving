@@ -213,3 +213,25 @@ def test_predict_churn(loaded_model, sample_customer):
     """Model should predict customer churn correctly."""
     result = loaded_model.predict(sample_customer)
     assert result["prediction"] == "Churn"
+
+def test_predict_no_churn(tmp_path, monkeypatch, sample_customer):
+    """Model should predict No Churn correctly."""
+
+    model_file = tmp_path / "model.pkl"
+    model_file.touch()
+
+    mock_model = MockMLModel(
+        prediction=0,
+        probabilities=[0.80, 0.20],
+        classes=[0, 1]
+    )
+    model = ChurnPredictionModel(
+        model_path=model_file
+    )
+    monkeypatch.setattr(
+        "app.model.joblib.load",
+        lambda path: mock_model
+    )
+    model.load_model()
+    result = model.predict(sample_customer)
+    assert result["prediction"] == "No Churn"
