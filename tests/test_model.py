@@ -209,3 +209,5 @@ def test_prediction_with_invalid_input_type(loaded_model):
         loaded_model.predict(None)
 
 # 5. Prediction Functionality Tests
+def test_predict_churn(loaded_model, sample_customer):
+    
