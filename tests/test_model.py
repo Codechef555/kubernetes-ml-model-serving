@@ -83,3 +83,10 @@ def mock_ml_model():
         probabilities=[0.25, 0.75],
         classes=[0, 1]
     )
+
+@pytest.fixture
+def loaded_model(tmp_path, monkeypatch, mock_ml_model):
+    """
+    Returns a ChurnPredictionModel instance
+    with a mocked trained model loaded.
+    """
