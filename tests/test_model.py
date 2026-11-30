@@ -198,10 +198,12 @@ def test_prediction_without_loaded_model(tmp_path, sample_customer):
     with pytest.raises(RuntimeError):
         model.predict(sample_customer)
 
-def test_prediction_with_empty_input(
-    loaded_model
-):
+def test_prediction_with_empty_input(loaded_model):
     """Prediction should fail with an empty dictionary."""
-
     with pytest.raises(ValueError):
         loaded_model.predict({})
+
+def test_prediction_with_invalid_input_type(loaded_model):
+    """Prediction should reject invalid input types."""
+    with pytest.raises((TypeError, ValueError)):
+        loaded_model.predict(None)
