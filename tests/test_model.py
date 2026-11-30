@@ -210,4 +210,6 @@ def test_prediction_with_invalid_input_type(loaded_model):
 
 # 5. Prediction Functionality Tests
 def test_predict_churn(loaded_model, sample_customer):
-    
+    """Model should predict customer churn correctly."""
+    result = loaded_model.predict(sample_customer)
+    assert result["prediction"] == "Churn"
