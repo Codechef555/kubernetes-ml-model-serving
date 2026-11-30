@@ -162,4 +162,24 @@ def test_model_file_not_found(tmp_path):
         model.load_model()
 
 def test_model_loading_failure(tmp_path, monkeypatch):
-    
+    """Loading should raise RuntimeError if joblib fails."""
+
+    model_file = tmp_path / "model.pkl"
+    model_file.touch()
+
+    model = ChurnPredictionModel(
+        model_path=model_file
+    )
+
+    def mock_load_failure(path):
+        raise Exception("Corrupted model file")
+
+    monkeypatch.setattr(
+        "app.model.joblib.load",
+        mock_load_failure
+    )
+
+    with pytest.raises(RuntimeError):
+        model.load_model()
+
+# 3. Model Readiness Tests
