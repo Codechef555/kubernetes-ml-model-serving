@@ -295,3 +295,5 @@ def test_probability_values_are_between_zero_and_one(loaded_model, sample_custom
 
     assert 0 <= result["churn_probability"] <= 1
     assert 0 <= result["confidence"] <= 1
+
+# 8. Error Handling Tests
