@@ -248,3 +248,5 @@ def test_predict_calls_model_methods(
 
     assert mock_model.predict_called is True
     assert mock_model.predict_proba_called is True
+
+# 6. Prediction Output Tests
