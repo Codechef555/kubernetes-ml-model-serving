@@ -331,3 +331,5 @@ def test_prediction_error_handling(
 
     with pytest.raises(RuntimeError):
         model.predict(sample_customer)
+
+# 9. Input Data Conversion Tests
