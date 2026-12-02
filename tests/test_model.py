@@ -251,3 +251,13 @@ def test_predict_calls_model_methods(
 
 # 6. Prediction Output Tests
 def test_prediction_output_structure(loaded_model, sample_customer):
+    """Prediction should return the expected dictionary."""
+    result = loaded_model.predict(sample_customer)
+
+    expected_keys = {
+        "prediction",
+        "churn_probability",
+        "confidence"
+    }
+
+    assert set(result.keys()) == expected_keys
