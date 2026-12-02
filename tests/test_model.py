@@ -275,3 +275,5 @@ def test_prediction_output_types(loaded_model, sample_customer):
         result["confidence"],
         (float, int)
     )
+
+# 7. Probability & Confidence Tests
