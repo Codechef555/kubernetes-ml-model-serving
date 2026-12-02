@@ -250,3 +250,4 @@ def test_predict_calls_model_methods(
     assert mock_model.predict_proba_called is True
 
 # 6. Prediction Output Tests
+def test_prediction_output_structure(loaded_model, sample_customer):
