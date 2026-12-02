@@ -261,3 +261,17 @@ def test_prediction_output_structure(loaded_model, sample_customer):
     }
 
     assert set(result.keys()) == expected_keys
+
+def test_prediction_output_types(loaded_model, sample_customer):
+    """Prediction output should contain correct data types."""
+    result = loaded_model.predict(sample_customer)
+
+    assert isinstance(result["prediction"], str)
+    assert isinstance(
+        result["churn_probability"],
+        (float, int)
+    )
+    assert isinstance(
+        result["confidence"],
+        (float, int)
+    )
