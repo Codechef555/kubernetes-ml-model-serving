@@ -277,3 +277,8 @@ def test_prediction_output_types(loaded_model, sample_customer):
     )
 
 # 7. Probability & Confidence Tests
+def test_churn_probability(loaded_model, sample_customer):
+    """Churn probability should match class 1 probability."""
+    result = loaded_model.predict(sample_customer)
+
+    assert result["churn_probability"] == 0.75
