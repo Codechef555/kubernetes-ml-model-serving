@@ -333,3 +333,12 @@ def test_prediction_error_handling(
         model.predict(sample_customer)
 
 # 9. Input Data Conversion Tests
+def test_customer_data_converted_to_dataframe(loaded_model, sample_customer):
+    """Customer input should be converted to DataFrame."""
+    loaded_model.predict(sample_customer)
+    received_data = loaded_model.model.received_data
+
+    assert received_data is not None
+    assert len(received_data) == 1
+    assert "tenure" in received_data.columns
+    assert received_data.iloc[0]["tenure"] == 12
