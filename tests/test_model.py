@@ -282,3 +282,9 @@ def test_churn_probability(loaded_model, sample_customer):
     result = loaded_model.predict(sample_customer)
 
     assert result["churn_probability"] == 0.75
+
+def test_prediction_confidence(loaded_model, sample_customer):
+    """Confidence should be the maximum probability."""
+    result = loaded_model.predict(sample_customer)
+
+    assert result["confidence"] == 0.75
