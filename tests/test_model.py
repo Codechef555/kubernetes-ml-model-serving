@@ -288,3 +288,10 @@ def test_prediction_confidence(loaded_model, sample_customer):
     result = loaded_model.predict(sample_customer)
 
     assert result["confidence"] == 0.75
+
+def test_probability_values_are_between_zero_and_one(loaded_model, sample_customer):
+    """Probability and confidence should be within [0, 1]."""
+    result = loaded_model.predict(sample_customer)
+
+    assert 0 <= result["churn_probability"] <= 1
+    assert 0 <= result["confidence"] <= 1
