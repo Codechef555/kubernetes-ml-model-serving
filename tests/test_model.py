@@ -297,3 +297,37 @@ def test_probability_values_are_between_zero_and_one(loaded_model, sample_custom
     assert 0 <= result["confidence"] <= 1
 
 # 8. Error Handling Tests
+def test_prediction_error_handling(
+    tmp_path,
+    monkeypatch,
+    sample_customer
+):
+    """Unexpected ML errors should be wrapped as RuntimeError."""
+
+    model_file = tmp_path / "model.pkl"
+    model_file.touch()
+
+    class BrokenMLModel:
+        classes_ = np.array([0, 1])
+
+        def predict(self, data):
+            raise Exception("Internal model error")
+
+        def predict_proba(self, data):
+            return np.array([[0.25, 0.75]])
+
+    broken_model = BrokenMLModel()
+
+    model = ChurnPredictionModel(
+        model_path=model_file
+    )
+
+    monkeypatch.setattr(
+        "app.model.joblib.load",
+        lambda path: broken_model
+    )
+
+    model.load_model()
+
+    with pytest.raises(RuntimeError):
+        model.predict(sample_customer)
