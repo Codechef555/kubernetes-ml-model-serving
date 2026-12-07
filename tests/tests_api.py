@@ -174,3 +174,33 @@ def test_prediction_response_structure(client, sample_customer):
         "message"
     }
     assert expected_fields.issubset(data.keys())
+
+def test_no_churn_prediction(monkeypatch, sample_customer):
+    """API should return No Churn when predicted by the model."""
+    monkeypatch.setattr(
+        main.churn_model,
+        "load_model",
+        lambda: None
+    )
+    monkeypatch.setattr(
+        main.churn_model,
+        "is_loaded",
+        lambda: True
+    )
+    monkeypatch.setattr(
+        main.churn_model,
+        "predict",
+        lambda customer_data: {
+            "prediction": "No Churn",
+            "churn_probability": 0.20,
+            "confidence": 0.80
+        }
+    )
+    with TestClient(main.app) as test_client:
+        response = test_client.post(
+            "/predict",
+            json=sample_customer
+        )
+    assert response.status_code == 200
+    assert response.json()["prediction"] == "No Churn"
+
