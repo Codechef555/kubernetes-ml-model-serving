@@ -83,3 +83,14 @@ def test_root_endpoint(client):
     """Root endpoint should return HTTP 200."""
     response = client.get("/")
     assert response.status_code == 200
+
+#2. Health Check Tests
+def test_health_check(client):
+    """Health endpoint should return HTTP 200."""
+
+    response = client.get("/health")
+    assert response.status_code == 200
+    data = response.json()
+    
+    assert "status" in data
+    assert "message" in data
