@@ -57,7 +57,6 @@ def client(monkeypatch, mock_prediction):
 
     The real ML model is not loaded during API tests.
     """
-
     monkeypatch.setattr(
         main.churn_model,
         "load_model",
@@ -78,3 +77,9 @@ def client(monkeypatch, mock_prediction):
 
     with TestClient(main.app) as test_client:
         yield test_client
+
+# 1. Root Endpoint Tests
+def test_root_endpoint(client):
+    """Root endpoint should return HTTP 200."""
+    response = client.get("/")
+    assert response.status_code == 200
