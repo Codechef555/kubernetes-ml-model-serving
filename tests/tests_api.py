@@ -130,3 +130,19 @@ def test_model_info(client):
     assert "model_status" in data
     assert "target_column" in data
     assert "supported_predictions" in data
+
+def test_model_info_when_model_not_loaded(monkeypatch):
+    """Model information should return 503 when unloaded."""
+    monkeypatch.setattr(
+        main.churn_model,
+        "load_model",
+        lambda: None
+    )
+    monkeypatch.setattr(
+        main.churn_model,
+        "is_loaded",
+        lambda: False
+    )
+    with TestClient(main.app) as test_client:
+        response = test_client.get("/model-info")
+    assert response.status_code == 503
