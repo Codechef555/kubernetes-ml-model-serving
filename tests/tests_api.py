@@ -39,3 +39,12 @@ def sample_customer():
         "MonthlyCharges": 70.50,
         "TotalCharges": 850.00
     }
+
+#Mock Model Output
+@pytest.fixture
+def mock_prediction():
+    return {
+        "prediction": "Churn",
+        "churn_probability": 0.75,
+        "confidence": 0.75
+    }
