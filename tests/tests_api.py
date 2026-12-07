@@ -146,3 +146,5 @@ def test_model_info_when_model_not_loaded(monkeypatch):
     with TestClient(main.app) as test_client:
         response = test_client.get("/model-info")
     assert response.status_code == 503
+
+# 5. Successful Prediction Tests
