@@ -117,3 +117,16 @@ def test_readiness_when_model_not_loaded(monkeypatch):
         response = test_client.get("/ready")
 
     assert response.status_code == 503
+
+# 4. Model Information Tests
+def test_model_info(client):
+    """Model information endpoint should return HTTP 200."""
+
+    response = client.get("/model-info")
+    assert response.status_code == 200
+    data = response.json()
+
+    assert "model_name" in data
+    assert "model_status" in data
+    assert "target_column" in data
+    assert "supported_predictions" in data
