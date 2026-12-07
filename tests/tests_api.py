@@ -11,3 +11,7 @@ Tests:
 - Model unavailable responses
 - Prediction error handling
 """
+import pytest
+from fastapi.testclient import TestClient
+from app import main
+
