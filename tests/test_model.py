@@ -342,3 +342,6 @@ def test_customer_data_converted_to_dataframe(loaded_model, sample_customer):
     assert len(received_data) == 1
     assert "tenure" in received_data.columns
     assert received_data.iloc[0]["tenure"] == 12
+
+
+    
