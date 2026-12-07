@@ -148,3 +148,14 @@ def test_model_info_when_model_not_loaded(monkeypatch):
     assert response.status_code == 503
 
 # 5. Successful Prediction Tests
+def test_successful_prediction(client, sample_customer):
+    """Valid customer data should generate a prediction."""
+    response = client.post(
+        "/predict",
+        json=sample_customer
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["prediction"] == "Churn"
+    assert data["churn_probability"] == 0.75
+    assert data["confidence"] == 0.75
