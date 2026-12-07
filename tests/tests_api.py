@@ -48,3 +48,33 @@ def mock_prediction():
         "churn_probability": 0.75,
         "confidence": 0.75
     }
+
+#Test Client 
+@pytest.fixture
+def client(monkeypatch, mock_prediction):
+    """
+    Creates a FastAPI test client with a mocked model.
+
+    The real ML model is not loaded during API tests.
+    """
+
+    monkeypatch.setattr(
+        main.churn_model,
+        "load_model",
+        lambda: None
+    )
+
+    monkeypatch.setattr(
+        main.churn_model,
+        "is_loaded",
+        lambda: True
+    )
+
+    monkeypatch.setattr(
+        main.churn_model,
+        "predict",
+        lambda customer_data: mock_prediction
+    )
+
+    with TestClient(main.app) as test_client:
+        yield test_client
