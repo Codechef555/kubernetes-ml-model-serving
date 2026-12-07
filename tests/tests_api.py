@@ -100,3 +100,20 @@ def test_readiness_check(client):
     """Readiness endpoint should return HTTP 200."""
     response = client.get("/ready")
     assert response.status_code == 200
+
+def test_readiness_when_model_not_loaded(monkeypatch):
+    """Readiness should fail when the model is unavailable."""
+    monkeypatch.setattr(
+        main.churn_model,
+        "load_model",
+        lambda: None
+    )
+    monkeypatch.setattr(
+        main.churn_model,
+        "is_loaded",
+        lambda: False
+    )
+    with TestClient(main.app) as test_client:
+        response = test_client.get("/ready")
+
+    assert response.status_code == 503
