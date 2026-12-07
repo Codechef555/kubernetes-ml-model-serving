@@ -204,3 +204,15 @@ def test_no_churn_prediction(monkeypatch, sample_customer):
     assert response.status_code == 200
     assert response.json()["prediction"] == "No Churn"
 
+# 6. Invalid Input Tests
+def test_invalid_customer_input(client):
+    """Invalid input should return HTTP 422."""
+    invalid_data = {
+        "gender": "InvalidGender",
+        "tenure": -10
+    }
+    response = client.post(
+        "/predict",
+        json=invalid_data
+    )
+    assert response.status_code == 422
