@@ -91,6 +91,12 @@ def test_health_check(client):
     response = client.get("/health")
     assert response.status_code == 200
     data = response.json()
-    
+
     assert "status" in data
     assert "message" in data
+
+# 3. Readiness Check Tests
+def test_readiness_check(client):
+    """Readiness endpoint should return HTTP 200."""
+    response = client.get("/ready")
+    assert response.status_code == 200
