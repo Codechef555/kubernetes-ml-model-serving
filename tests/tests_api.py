@@ -159,3 +159,18 @@ def test_successful_prediction(client, sample_customer):
     assert data["prediction"] == "Churn"
     assert data["churn_probability"] == 0.75
     assert data["confidence"] == 0.75
+
+def test_prediction_response_structure(client, sample_customer):
+    """Prediction response should contain expected fields."""
+    response = client.post(
+        "/predict",
+        json=sample_customer
+    )
+    data = response.json()
+    expected_fields = {
+        "prediction",
+        "churn_probability",
+        "confidence",
+        "message"
+    }
+    assert expected_fields.issubset(data.keys())
